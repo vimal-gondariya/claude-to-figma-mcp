@@ -3,7 +3,7 @@
   "description": "Talk to Figma MCP for Claude Code / Cursor: one-command install, embedded relay, no analytics. Based on sonnylazuardi/cursor-talk-to-figma-mcp (MIT).",
   "version": "1.1.0",
   "license": "MIT",
-  "repository": "github:wrteam-vimal/claude-to-figma-mcp",
+  "repository": "github:vimal-gondariya/claude-to-figma-mcp",
   "main": "dist/server.cjs",
   "bin": {
     "claude-to-figma-mcp": "dist/server.cjs"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Claude to Figma MCP — one-command installer for macOS and Linux (incl. WSL)
 #
-#   curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.sh | bash
 #
 #   1. Uses your Node.js 18+; if missing, downloads a portable Node LTS to ~/.claude-to-figma-mcp-node
 #      (checksum verified, no sudo, nothing installed system-wide)
@@ -10,11 +10,11 @@
 #      (Claude Code, Codex CLI, Cursor, Gemini CLI, Windsurf, Claude Desktop, VS Code)
 #
 # Uninstall:
-#   curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
 
 set -euo pipefail
 
-REPO="wrteam-vimal/claude-to-figma-mcp"
+REPO="vimal-gondariya/claude-to-figma-mcp"
 BRANCH="${CTF_BRANCH:-main}"
 DIR="${CLAUDE_TO_FIGMA_DIR:-$HOME/.claude-to-figma-mcp}"
 NODE_DIR="$HOME/.claude-to-figma-mcp-node"
