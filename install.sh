@@ -1,111 +1,111 @@
 #!/usr/bin/env bash
-# Claude to Figma MCP — one-command installer (macOS / Linux)
+# Claude to Figma MCP — one-command installer for macOS and Linux (incl. WSL)
 #
 #   curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash
 #
-# What it does (nothing else):
-#   1. Puts this repo in ~/.claude-to-figma-mcp (git clone, or tarball if git is missing)
-#   2. Registers the "TalkToFigma" MCP server with Claude Code (user scope) and Cursor (if installed)
-#   3. Prints the Figma plugin manifest path to import
-# Needs only Node.js 18+. No npm install, no Bun, no build step: dist/server.cjs is prebuilt.
+#   1. Uses your Node.js 18+; if missing, downloads a portable Node LTS to ~/.claude-to-figma-mcp-node
+#      (checksum verified, no sudo, nothing installed system-wide)
+#   2. Puts this repo in ~/.claude-to-figma-mcp (git clone, or tarball if git is missing)
+#   3. Runs scripts/setup.cjs: registers the TalkToFigma MCP server in every AI tool it finds
+#      (Claude Code, Codex CLI, Cursor, Gemini CLI, Windsurf, Claude Desktop, VS Code)
 #
-# Uninstall:  curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
+# Uninstall:
+#   curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
 
 set -euo pipefail
 
 REPO="wrteam-vimal/claude-to-figma-mcp"
-BRANCH="main"
+BRANCH="${CTF_BRANCH:-main}"
 DIR="${CLAUDE_TO_FIGMA_DIR:-$HOME/.claude-to-figma-mcp}"
-NAME="TalkToFigma"
+NODE_DIR="$HOME/.claude-to-figma-mcp-node"
+NODE_LTS_LINE="22"
 
-bold() { printf '\033[1m%s\033[0m\n' "$*"; }
-ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
-warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
-die()  { printf '  \033[31m✗\033[0m %s\n' "$*" >&2; exit 1; }
+say()  { printf '%s\n' "$*"; }
+ok()   { printf '  [ok] %s\n' "$*"; }
+die()  { printf '  [x] %s\n' "$*" >&2; exit 1; }
 
-cursor_config() { # $1 = add|remove
-  local cfg="$HOME/.cursor/mcp.json"
-  [ -d "$HOME/.cursor" ] || return 0
-  node - "$1" "$cfg" "$NAME" "$NODE_BIN" "$DIR/dist/server.cjs" <<'JS'
-const fs = require('fs');
-const [action, cfg, name, nodeBin, server] = process.argv.slice(2);
-let j = {};
-try { j = JSON.parse(fs.readFileSync(cfg, 'utf8')); } catch {}
-j.mcpServers = j.mcpServers || {};
-if (action === 'add') j.mcpServers[name] = { command: nodeBin, args: [server] };
-else delete j.mcpServers[name];
-fs.writeFileSync(cfg, JSON.stringify(j, null, 2) + '\n');
-JS
+dl() { # url -> stdout
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$1"
+  elif command -v wget >/dev/null 2>&1; then wget -qO- "$1"
+  else die "Need curl or wget."; fi
 }
+
+node_ok() { # path -> true if Node >= 18
+  [ -x "$1" ] && [ "$("$1" -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 18 ]
+}
+
+portable_node() {
+  local os arch file sums want got tmp
+  case "$(uname -s)" in
+    Darwin) os=darwin ;;
+    Linux)  os=linux ;;
+    *) die "Unsupported OS $(uname -s). On Windows use install.ps1." ;;
+  esac
+  case "$(uname -m)" in
+    x86_64|amd64) arch=x64 ;;
+    arm64|aarch64) arch=arm64 ;;
+    armv7l) arch=armv7l ;;
+    *) die "Unsupported CPU $(uname -m). Install Node.js 18+ yourself: https://nodejs.org" ;;
+  esac
+  if [ "$os" = linux ] && ldd --version 2>&1 | grep -qi musl; then
+    die "Alpine/musl Linux: install Node.js yourself (apk add nodejs), then run this again."
+  fi
+  say "  Downloading portable Node.js ${NODE_LTS_LINE} LTS (${os}-${arch}) to $NODE_DIR ..."
+  sums="$(dl "https://nodejs.org/dist/latest-v${NODE_LTS_LINE}.x/SHASUMS256.txt")"
+  file="$(printf '%s\n' "$sums" | awk -v s="-${os}-${arch}.tar.gz" '$2 ~ s"$" {print $2; exit}')"
+  want="$(printf '%s\n' "$sums" | awk -v f="$file" '$2 == f {print $1}')"
+  [ -n "$file" ] && [ -n "$want" ] || die "Could not find a Node.js build for ${os}-${arch}."
+  tmp="$(mktemp -d)"
+  dl "https://nodejs.org/dist/latest-v${NODE_LTS_LINE}.x/$file" > "$tmp/$file"
+  if command -v sha256sum >/dev/null 2>&1; then got="$(sha256sum "$tmp/$file" | awk '{print $1}')"
+  else got="$(shasum -a 256 "$tmp/$file" | awk '{print $1}')"; fi
+  [ "$got" = "$want" ] || die "Node.js download checksum mismatch."
+  rm -rf "$NODE_DIR"; mkdir -p "$NODE_DIR"
+  tar -xzf "$tmp/$file" -C "$NODE_DIR" --strip-components=1
+  rm -rf "$tmp"
+  NODE_BIN="$NODE_DIR/bin/node"
+}
+
+# ---------- find Node 18+ ----------
+NODE_BIN=""
+if command -v node >/dev/null 2>&1 && node_ok "$(command -v node)"; then
+  NODE_BIN="$(command -v node)"
+elif node_ok "$NODE_DIR/bin/node"; then
+  NODE_BIN="$NODE_DIR/bin/node"
+fi
 
 # ---------- uninstall ----------
 if [ "${1:-}" = "--uninstall" ]; then
-  bold "Uninstalling Claude to Figma MCP"
-  NODE_BIN="$(command -v node || echo node)"
-  if command -v claude >/dev/null 2>&1; then
-    claude mcp remove "$NAME" -s user >/dev/null 2>&1 && ok "Removed from Claude Code" || warn "Not registered in Claude Code"
+  say "Uninstalling Claude to Figma MCP"
+  if [ -n "$NODE_BIN" ] && [ -f "$DIR/scripts/setup.cjs" ]; then
+    "$NODE_BIN" "$DIR/scripts/setup.cjs" uninstall
+  elif command -v claude >/dev/null 2>&1; then
+    claude mcp remove TalkToFigma -s user >/dev/null 2>&1 || true
   fi
-  command -v node >/dev/null 2>&1 && cursor_config remove && [ -d "$HOME/.cursor" ] && ok "Removed from Cursor"
   rm -rf "$DIR" && ok "Deleted $DIR"
-  echo "  In Figma: Plugins → Development → Manage plugins in development → remove \"Claude to Figma MCP\"."
+  [ -d "$NODE_DIR" ] && rm -rf "$NODE_DIR" && ok "Deleted $NODE_DIR"
+  say "  In Figma: Plugins > Development > Manage plugins in development > remove \"Claude to Figma MCP\"."
   exit 0
 fi
 
-bold "Installing Claude to Figma MCP"
-
-# ---------- 1. Node.js 18+ ----------
-if ! command -v node >/dev/null 2>&1; then
-  if command -v brew >/dev/null 2>&1; then
-    warn "Node.js not found, installing with Homebrew…"
-    brew install node
-  else
-    die "Node.js 18+ is required. Install it from https://nodejs.org (LTS), then run this again."
-  fi
-fi
-NODE_BIN="$(command -v node)"
-NODE_MAJOR="$("$NODE_BIN" -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 18 ] || die "Node.js $("$NODE_BIN" -v) is too old. Need 18 or newer: https://nodejs.org"
+say "Installing Claude to Figma MCP"
+[ -n "$NODE_BIN" ] || portable_node
 ok "Node.js $("$NODE_BIN" -v) at $NODE_BIN"
 
-# ---------- 2. Get the code ----------
+# ---------- get the code ----------
 if [ -d "$DIR/.git" ] && command -v git >/dev/null 2>&1; then
-  git -C "$DIR" pull --ff-only --quiet && ok "Updated $DIR"
+  git -C "$DIR" fetch --quiet --depth 1 origin "$BRANCH"
+  git -C "$DIR" checkout --quiet -B "$BRANCH" FETCH_HEAD
+  ok "Updated $DIR"
 elif command -v git >/dev/null 2>&1 && git --version >/dev/null 2>&1; then
   rm -rf "$DIR"
-  git clone --quiet --depth 1 -b "$BRANCH" "https://github.com/$REPO.git" "$DIR" && ok "Cloned to $DIR"
+  git clone --quiet --depth 1 -b "$BRANCH" "https://github.com/$REPO.git" "$DIR"
+  ok "Cloned to $DIR"
 else
   rm -rf "$DIR"; mkdir -p "$DIR"
-  curl -fsSL "https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH" | tar -xz -C "$DIR" --strip-components=1
+  dl "https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH" | tar -xz -C "$DIR" --strip-components=1
   ok "Downloaded to $DIR (git not found, used tarball)"
 fi
-[ -f "$DIR/dist/server.cjs" ] || die "dist/server.cjs missing in $DIR"
-MANIFEST="$DIR/figma-plugin/manifest.json"
 
-# ---------- 3. Register MCP server ----------
-REGISTERED=0
-if command -v claude >/dev/null 2>&1; then
-  claude mcp remove "$NAME" -s user >/dev/null 2>&1 || true
-  claude mcp add -s user "$NAME" -- "$NODE_BIN" "$DIR/dist/server.cjs" >/dev/null
-  ok "Registered \"$NAME\" in Claude Code (all projects)"
-  REGISTERED=1
-fi
-if [ -d "$HOME/.cursor" ]; then
-  cursor_config add && ok "Registered \"$NAME\" in Cursor (~/.cursor/mcp.json)"
-  REGISTERED=1
-fi
-if [ "$REGISTERED" = 0 ]; then
-  warn "Claude Code CLI not found. Add this MCP server to your AI tool manually:"
-  echo "      command: $NODE_BIN"
-  echo "      args:    $DIR/dist/server.cjs"
-fi
-
-# ---------- 4. Next steps ----------
-command -v pbcopy >/dev/null 2>&1 && printf '%s' "$MANIFEST" | pbcopy && COPIED=" (copied to clipboard)" || COPIED=""
-echo
-bold "Done. 3 steps left:"
-echo "  1. Restart Claude Code / Cursor (the relay now starts automatically with the MCP server)."
-echo "  2. Figma DESKTOP app → Cmd/Ctrl+K → \"Import plugin from manifest\" → pick:"
-echo "       $MANIFEST$COPIED"
-echo "     (macOS file picker: Cmd+Shift+G, paste the path)"
-echo "  3. Plugins → Development → Claude to Figma MCP → Connect, then tell Claude:"
-echo "       \"Join Talk to Figma channel <CHANNEL_ID> and …\""
+# ---------- register in AI tools + next steps (same code on every OS) ----------
+CTF_NODE="$NODE_BIN" "$NODE_BIN" "$DIR/scripts/setup.cjs" install
