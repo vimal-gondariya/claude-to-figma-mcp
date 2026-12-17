@@ -1,0 +1,14 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='330' viewBox='0 0 900 330'>
+<rect width='900' height='330' rx='12' fill='#2c2c2c'/>
+<text x='24' y='34' fill='#9a9a9a' font-size='13' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Figma desktop app — press Cmd+K (Windows: Ctrl+K)</text>
+<rect x='150' y='60' width='600' height='240' rx='10' fill='#1e1e1e' stroke='#444'/>
+<text x='174' y='98' fill='#fff' font-size='17' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Import plugin from manifest</text>
+<line x1='150' y1='116' x2='750' y2='116' stroke='#444'/>
+<rect x='158' y='126' width='584' height='40' rx='6' fill='#0d99ff'/>
+<text x='176' y='152' fill='#fff' font-size='15' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Import plugin from manifest…</text>
+<text x='690' y='152' fill='#e6f3ff' font-size='13' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Enter ↵</text>
+<text x='176' y='200' fill='#bbb' font-size='14' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Then select this file (Cmd+Shift+G on macOS, paste path):</text>
+<rect x='174' y='214' width='552' height='34' rx='5' fill='#2c2c2c' stroke='#555'/>
+<text x='186' y='236' fill='#f9e2af' font-size='14' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>~/.claude-to-figma-mcp/figma-plugin/manifest.json</text>
+<text x='176' y='280' fill='#888' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Menu alternative: Plugins → Development → Import plugin from manifest…</text>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "claude-to-figma-mcp",
+  "description": "Talk to Figma MCP for Claude Code / Cursor: one-command install, embedded relay, no analytics. Based on sonnylazuardi/cursor-talk-to-figma-mcp (MIT).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "github:wrteam-vimal/claude-to-figma-mcp",
+  "main": "dist/server.cjs",
+  "bin": {
+    "claude-to-figma-mcp": "dist/server.cjs"
+  },
+  "files": [
+    "dist",
+    "figma-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/server.cjs",
+    "relay": "node dist/server.cjs --relay-only"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.13.1",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.0.0",
+    "uuid": "^11.0.0",
+    "ws": "^8.18.0",
+    "zod": "3.22.4"
+  }
+}

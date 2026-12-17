@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='360' viewBox='0 0 900 360'>
+<rect width='900' height='360' rx='12' fill='#f5f5f5'/>
+<text x='24' y='34' fill='#666' font-size='13' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Figma → Plugins → Development → Claude to Figma MCP</text>
+<rect x='200' y='54' width='500' height='280' rx='10' fill='#fff' stroke='#ddd'/>
+<rect x='200' y='54' width='500' height='40' rx='10' fill='#2c2c2c'/><rect x='200' y='80' width='500' height='14' fill='#2c2c2c'/>
+<text x='220' y='80' fill='#fff' font-size='14' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Claude to Figma MCP</text>
+<text x='224' y='126' fill='#333' font-size='13' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>WebSocket Server Port</text>
+<rect x='224' y='136' width='160' height='34' rx='5' fill='#fff' stroke='#ccc'/>
+<text x='236' y='158' fill='#333' font-size='14' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>3055</text>
+<rect x='396' y='136' width='120' height='34' rx='5' fill='#18a0fb'/>
+<text x='456' y='158' fill='#fff' font-size='14' text-anchor='middle' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Connect</text>
+<rect x='224' y='190' width='452' height='80' rx='6' fill='#e8f8ee' stroke='#9fd8b4'/>
+<text x='240' y='218' fill='#1b7a3d' font-size='14' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Connected to TalkToFigma MCP server on port 3055</text>
+<text x='240' y='244' fill='#1b7a3d' font-size='14' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>in channel: <tspan font-weight='bold' fill='#0b5a28' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'>k3x9qv2m</tspan></text>
+<text x='224' y='300' fill='#888' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Copy the channel ID and give it to Claude. Keep this window open.</text>
+</svg>

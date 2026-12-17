@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='200' viewBox='0 0 900 200'>
+<rect width='900' height='200' rx='12' fill='#1e1e2e'/>
+<defs><marker id='a' markerWidth='10' markerHeight='10' refX='5' refY='5' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#a6adc8'/></marker></defs>
+<rect x='30.0' y='60' width='160' height='80' rx='10' fill='#2a2a3c' stroke='#cba6f7' stroke-width='2'/>
+<text x='110.0' y='95' text-anchor='middle' fill='#cba6f7' font-size='14' font-weight='bold' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Claude Code / Cursor</text>
+<text x='110.0' y='120' text-anchor='middle' fill='#a6adc8' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>AI agent</text>
+<line x1='198.0' y1='100' x2='248.66666666666666' y2='100' stroke='#a6adc8' stroke-width='2' marker-start='url(#a)' marker-end='url(#a)'/>
+<rect x='256.66666666666663' y='60' width='160' height='80' rx='10' fill='#2a2a3c' stroke='#89b4fa' stroke-width='2'/>
+<text x='336.66666666666663' y='95' text-anchor='middle' fill='#89b4fa' font-size='14' font-weight='bold' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>TalkToFigma MCP</text>
+<text x='336.66666666666663' y='120' text-anchor='middle' fill='#a6adc8' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>node dist/server.cjs</text>
+<line x1='424.66666666666663' y1='100' x2='475.3333333333333' y2='100' stroke='#a6adc8' stroke-width='2' marker-start='url(#a)' marker-end='url(#a)'/>
+<rect x='483.3333333333333' y='60' width='160' height='80' rx='10' fill='#2a2a3c' stroke='#f9e2af' stroke-width='2'/>
+<text x='563.3333333333333' y='95' text-anchor='middle' fill='#f9e2af' font-size='14' font-weight='bold' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Relay</text>
+<text x='563.3333333333333' y='120' text-anchor='middle' fill='#a6adc8' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>localhost:3055 (embedded)</text>
+<line x1='651.3333333333333' y1='100' x2='701.9999999999999' y2='100' stroke='#a6adc8' stroke-width='2' marker-start='url(#a)' marker-end='url(#a)'/>
+<rect x='710.0' y='60' width='160' height='80' rx='10' fill='#2a2a3c' stroke='#a6e3a1' stroke-width='2'/>
+<text x='790.0' y='95' text-anchor='middle' fill='#a6e3a1' font-size='14' font-weight='bold' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Figma plugin</text>
+<text x='790.0' y='120' text-anchor='middle' fill='#a6adc8' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Figma desktop app</text>
+<text x='223.33333333333334' y='88' text-anchor='middle' fill='#7f849c' font-size='10' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>stdio</text>
+<text x='449.99999999999994' y='88' text-anchor='middle' fill='#7f849c' font-size='10' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>WebSocket</text>
+<text x='676.6666666666666' y='88' text-anchor='middle' fill='#7f849c' font-size='10' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>WebSocket</text>
+<text x='450.0' y='176' text-anchor='middle' fill='#7f849c' font-size='12' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Everything runs on your machine. Uses your own Figma permissions, no Figma API quota.</text>
+</svg>

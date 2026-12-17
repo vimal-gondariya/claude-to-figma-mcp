@@ -1,0 +1,16 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='350' viewBox='0 0 900 350'>
+<rect width='900' height='350' rx='12' fill='#1e1e2e'/>
+<rect width='900' height='36' rx='12' fill='#2a2a3c'/><rect y='24' width='900' height='12' fill='#2a2a3c'/>
+<circle cx='22' cy='18' r='6' fill='#ff5f57'/><circle cx='42' cy='18' r='6' fill='#febc2e'/><circle cx='62' cy='18' r='6' fill='#28c840'/>
+<text x='450.0' y='23' text-anchor='middle' fill='#a6adc8' font-size='13' font-family='-apple-system,Segoe UI,Helvetica,Arial,sans-serif'>Claude Code</text>
+<text x='24' y='66' fill='#cba6f7' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>&gt; Join Talk to Figma channel k3x9qv2m, then rename the selected frame to &quot;Home&quot;</text>
+<text x='24' y='92' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  and change its fill to #F5F5F5</text>
+<text x='24' y='118' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'></text>
+<text x='24' y='144' fill='#7f849c' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>● TalkToFigma - join_channel (channel: &quot;k3x9qv2m&quot;)</text>
+<text x='24' y='170' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  ⎿ Successfully joined channel: k3x9qv2m</text>
+<text x='24' y='196' fill='#7f849c' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>● TalkToFigma - get_selection</text>
+<text x='24' y='222' fill='#7f849c' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>● TalkToFigma - rename_node (nodeId: &quot;12:345&quot;, name: &quot;Home&quot;)</text>
+<text x='24' y='248' fill='#7f849c' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>● TalkToFigma - set_fill_color (nodeId: &quot;12:345&quot;, r: 0.96, g: 0.96, b: 0.96)</text>
+<text x='24' y='274' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'></text>
+<text x='24' y='300' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>● Done: frame renamed to &quot;Home&quot; with fill #F5F5F5.</text>
+</svg>
