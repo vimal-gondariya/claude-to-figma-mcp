@@ -26,19 +26,19 @@ using **your own Figma permissions**.
 **macOS / Linux / WSL** (Terminal):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.sh | bash
 ```
 
 **Windows** (PowerShell, no admin needed):
 
 ```powershell
-irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex
 ```
 
 **Windows** (Command Prompt / cmd.exe):
 
 ```bat
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex"
 ```
 
 Or download [`install.cmd`](install.cmd) and double-click it.
@@ -46,7 +46,7 @@ Or download [`install.cmd`](install.cmd) and double-click it.
 **Or let your AI install it.** Paste this into Claude Code (or Codex, Gemini CLI, …):
 
 ```text
-Install the Figma MCP from https://github.com/wrteam-vimal/claude-to-figma-mcp — follow its README "For AI agents" section.
+Install the Figma MCP from https://github.com/vimal-gondariya/claude-to-figma-mcp — follow its README "For AI agents" section.
 ```
 
 The installer:
@@ -211,10 +211,10 @@ Run the same install command again. It pulls the latest version and re-registers
 ## Uninstall
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.sh | bash -s -- --uninstall
 ```
 
-Windows (PowerShell): `$env:CTF_UNINSTALL=1; irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex`
+Windows (PowerShell): `$env:CTF_UNINSTALL=1; irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex`
 or `install.cmd uninstall`.
 
 It removes TalkToFigma from every AI tool, the repo folder and the portable Node.js (if one was downloaded).
@@ -226,7 +226,7 @@ Then in Figma: **Plugins → Development → Manage plugins in development** →
 ## Manual install (no script)
 
 ```bash
-git clone --depth 1 https://github.com/wrteam-vimal/claude-to-figma-mcp.git ~/.claude-to-figma-mcp
+git clone --depth 1 https://github.com/vimal-gondariya/claude-to-figma-mcp.git ~/.claude-to-figma-mcp
 node ~/.claude-to-figma-mcp/scripts/setup.cjs          # registers in every AI tool found
 # or only Claude Code:
 claude mcp add -s user TalkToFigma -- node ~/.claude-to-figma-mcp/dist/server.cjs
@@ -235,7 +235,7 @@ claude mcp add -s user TalkToFigma -- node ~/.claude-to-figma-mcp/dist/server.cj
 Windows (PowerShell):
 
 ```powershell
-git clone --depth 1 https://github.com/wrteam-vimal/claude-to-figma-mcp.git "$HOME\.claude-to-figma-mcp"
+git clone --depth 1 https://github.com/vimal-gondariya/claude-to-figma-mcp.git "$HOME\.claude-to-figma-mcp"
 node "$HOME\.claude-to-figma-mcp\scripts\setup.cjs"
 ```
 
@@ -263,10 +263,10 @@ If a user gives you this repository link and asks you to install it:
 
 1. Node.js is optional: the installer gets a portable copy if needed.
 2. macOS / Linux / WSL: run
-   `curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh | bash`.
+   `curl -fsSL https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.sh | bash`.
    Windows: run in PowerShell
-   `irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex`
-   (from cmd.exe: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex"`).
+   `irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex`
+   (from cmd.exe: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex"`).
 3. Check the output lists your tool as registered (Claude Code: `claude mcp list` shows `TalkToFigma`).
    If your tool is not in the list, add the JSON printed by the installer to its MCP config.
 4. Tell the user: restart the AI tool, then in the **Figma desktop app** import
@@ -294,7 +294,7 @@ send commands to the open file, so close the plugin when you are done.
 ## Develop
 
 ```bash
-git clone https://github.com/wrteam-vimal/claude-to-figma-mcp.git && cd claude-to-figma-mcp
+git clone https://github.com/vimal-gondariya/claude-to-figma-mcp.git && cd claude-to-figma-mcp
 npm install
 npm run build      # rebuilds dist/server.cjs (commit it: users run it directly)
 ```

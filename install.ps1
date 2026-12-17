@@ -1,9 +1,9 @@
 # Claude to Figma MCP — one-command installer for Windows (PowerShell 5.1+ or 7+)
 #
-#   irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex
 #
 # From cmd.exe:
-#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex"
+#   powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex"
 #
 #   1. Uses your Node.js 18+; if missing, downloads a portable Node LTS to %USERPROFILE%\.claude-to-figma-mcp-node
 #      (checksum verified, no admin rights, nothing installed system-wide)
@@ -11,13 +11,13 @@
 #   3. Runs scripts\setup.cjs: registers the TalkToFigma MCP server in every AI tool it finds
 #
 # Uninstall:
-#   $env:CTF_UNINSTALL=1; irm https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.ps1 | iex
+#   $env:CTF_UNINSTALL=1; irm https://raw.githubusercontent.com/vimal-gondariya/claude-to-figma-mcp/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # makes downloads much faster on PowerShell 5.1
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12 } catch {}
 
-$Repo        = "wrteam-vimal/claude-to-figma-mcp"
+$Repo        = "vimal-gondariya/claude-to-figma-mcp"
 $Branch      = if ($env:CTF_BRANCH) { $env:CTF_BRANCH } else { "main" }
 $Dir         = if ($env:CLAUDE_TO_FIGMA_DIR) { $env:CLAUDE_TO_FIGMA_DIR } else { Join-Path $HOME ".claude-to-figma-mcp" }
 $NodeDir     = Join-Path $HOME ".claude-to-figma-mcp-node"
