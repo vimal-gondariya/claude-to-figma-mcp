@@ -6,13 +6,13 @@
 <text x='24' y='66' fill='#89b4fa' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>$ curl -fsSL https://raw.githubusercontent.com/wrteam-vimal/claude-to-figma-mcp/main/install.sh</text>
 <text x='24' y='92' fill='#89b4fa' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>    | bash</text>
 <text x='24' y='118' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>Installing Claude to Figma MCP</text>
-<text x='24' y='144' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  ✓ Node.js v22.x at /opt/homebrew/bin/node</text>
-<text x='24' y='170' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  ✓ Cloned to ~/.claude-to-figma-mcp</text>
-<text x='24' y='196' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  ✓ Registered &quot;TalkToFigma&quot; in Claude Code (all projects)</text>
+<text x='24' y='144' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  [ok] Node.js v22.x at /opt/homebrew/bin/node</text>
+<text x='24' y='170' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  [ok] Cloned to ~/.claude-to-figma-mcp</text>
+<text x='24' y='196' fill='#a6e3a1' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  [ok] Registered &quot;TalkToFigma&quot; in Claude Code, Codex CLI, Cursor</text>
 <text x='24' y='222' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'></text>
 <text x='24' y='248' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>Done. 3 steps left:</text>
-<text x='24' y='274' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  1. Restart Claude Code / Cursor</text>
-<text x='24' y='300' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  2. Figma DESKTOP app → Cmd/Ctrl+K → &quot;Import plugin from manifest&quot; → pick:</text>
+<text x='24' y='274' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  1. Restart your AI tool (relay starts automatically)</text>
+<text x='24' y='300' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  2. Figma DESKTOP app &gt; Cmd/Ctrl+K &gt; &quot;Import plugin from manifest&quot; &gt; pick:</text>
 <text x='24' y='326' fill='#f9e2af' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>       ~/.claude-to-figma-mcp/figma-plugin/manifest.json (copied to clipboard)</text>
-<text x='24' y='352' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  3. Plugins → Development → Claude to Figma MCP → Connect</text>
+<text x='24' y='352' fill='#cdd6f4' font-size='15' font-family='ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' xml:space='preserve'>  3. Plugins &gt; Development &gt; Claude to Figma MCP &gt; Connect</text>
 </svg>

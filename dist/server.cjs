@@ -21500,6 +21500,17 @@ function listen(port, host) {
   });
 }
 async function startRelay(port = 3055) {
+  const customHost = process.env.CTF_RELAY_HOST;
+  if (customHost) {
+    try {
+      await listen(port, customHost);
+      log(`WebSocket relay running on ${customHost}:${port}`);
+      return true;
+    } catch (e) {
+      if (e?.code !== "EADDRINUSE") log(`could not start on ${customHost}:${port}: ${e?.message ?? e}`);
+      return false;
+    }
+  }
   try {
     await listen(port, "127.0.0.1");
   } catch (e) {

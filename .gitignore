@@ -3,3 +3,4 @@ node_modules/
 .DS_Store
 # old local notes, superseded by README.md
 TalkToFigma-MCP-Setup.md
+.claude/

@@ -103,6 +103,19 @@ function listen(port: number, host: string): Promise<http.Server> {
  * false if the port is already taken (another session's relay: reuse it).
  */
 export async function startRelay(port = 3055): Promise<boolean> {
+  // CTF_RELAY_HOST overrides the bind address, e.g. 0.0.0.0 when the MCP server runs
+  // inside WSL / a container and Figma runs on the Windows host.
+  const customHost = process.env.CTF_RELAY_HOST;
+  if (customHost) {
+    try {
+      await listen(port, customHost);
+      log(`WebSocket relay running on ${customHost}:${port}`);
+      return true;
+    } catch (e: any) {
+      if (e?.code !== "EADDRINUSE") log(`could not start on ${customHost}:${port}: ${e?.message ?? e}`);
+      return false;
+    }
+  }
   try {
     await listen(port, "127.0.0.1");
   } catch (e: any) {
